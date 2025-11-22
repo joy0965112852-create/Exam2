@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>國文第二次段考重點複習｜鴻門宴與曲選</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8E354A; /* 丹砂紅 */
+            --secondary: #4A5E60; /* 石青 */
+            --accent: #D4A056; /* 枯茶金 */
+            --bg: #F9F7F2; /* 宣紙白 */
+            --text: #2C2C2C; /* 濃墨 */
+            --light-gray: #E8E6E1;
+            --card-shadow: 0 8px 16px rgba(0,0,0,0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Noto Serif TC', serif;
+            margin-bottom: 0.5em;
+        }
+
+        /* 頁首設計 */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #5e212e 100%);
+            color: #fff;
+            padding: 3rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: "文";
+            position: absolute;
+            font-family: 'Noto Serif TC', serif;
+            font-size: 20rem;
+            opacity: 0.05;
+            top: -50px;
+            right: -20px;
+            pointer-events: none;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            letter-spacing: 3px;
+            margin: 0;
+        }
+
+        header .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        /* 導覽列 */
+        .nav-container {
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: center;
+            padding: 0 1rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 20px;
+            max-width: 900px;
+            width: 100%;
+            overflow-x: auto; /* 手機版可滑動 */
+        }
+
+        .nav-btn {
+            padding: 15px 20px;
+            background: none;
+            border: none;
+            font-size: 1.05rem;
+            color: var(--secondary);
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            white-space: nowrap;
+            transition: color 0.3s;
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        .nav-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            color: var(--primary);
+        }
+
+        .nav-btn.active::after {
+            width: 100%;
+        }
+
+        /* 主要內容區 */
+        main {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            padding-bottom: 4rem;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 卡片樣式 */
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+            border-top: 4px solid var(--primary);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            border-bottom: 1px solid var(--light-gray);
+            padding-bottom: 0.8rem;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .tag {
+            font-size: 0.8rem;
+            background-color: var(--secondary);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: normal;
+        }
+
+        /* 重點標記 */
+        .highlight {
+            color: var(--primary);
+            font-weight: bold;
+            background-color: rgba(142, 53, 74, 0.1);
+            padding: 0 4px;
+            border-radius: 2px;
+        }
+
+        .quote-box {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--secondary);
+            padding: 1rem;
+            margin: 1rem 0;
+            font-style: italic;
+            color: #555;
+        }
+
+        /* 詳情展開設計 */
+        details {
+            margin-top: 1rem;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        details summary {
+            padding: 1rem;
+            background-color: rgba(0,0,0,0.02);
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--secondary);
+            list-style: none; /* 隱藏預設三角形 */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        details summary::after {
+            content: '+';
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        details[open] summary::after {
+            transform: rotate(45deg);
+        }
+
+        details .content {
+            padding: 1rem;
+            background-color: #fff;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        /* 表格優化 */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--light-gray);
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--secondary);
+            color: #fff;
+            font-weight: 500;
+        }
+
+        tr:hover td {
+            background-color: rgba(0,0,0,0.02);
+        }
+
+        /* 鴻門宴座次圖 */
+        .seating-chart {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: #f0f0f0;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            max-width: 400px;
+            margin: 1rem auto;
+            border: 2px solid #ccc;
+        }
+
+        .seat {
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .seat.west { grid-column: 1; grid-row: 2; background: #e0e0e0; border-right: 3px solid #999; } /* 張良 */
+        .seat.north { grid-column: 2; grid-row: 2; background: #fff3e0; border-bottom: 3px solid var(--accent); } /* 劉邦 */
+        .seat.south { grid-column: 1; grid-row: 1; background: #ffebee; border-top: 3px solid var(--primary); } /* 范增 */
+        .seat.east { grid-column: 2; grid-row: 1; background: #e8f5e9; border-left: 3px solid var(--secondary); } /* 項羽 */
+
+        /* Footer */
+        footer {
+            background-color: #2C2C2C;
+            color: #aaa;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            margin-top: auto;
+            border-top: 4px solid var(--accent);
+        }
+        
+        footer strong {
+            color: #fff;
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* 手機版適配 */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .card { padding: 1.5rem; }
+            .seat { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>國文第五冊重點複習</h1>
+        <div class="subtitle">鴻門宴・曲選（張可久、馬致遠、湯顯祖）</div>
+    </header>
+
+    <div class="nav-container">
+        <nav class="nav-tabs">
+            <button class="nav-btn active" onclick="switchTab('hongmen')">鴻門宴</button>
+            <button class="nav-btn" onclick="switchTab('zhang')">張可久〈折桂令 九日〉</button>
+            <button class="nav-btn" onclick="switchTab('ma')">馬致遠〈大德歌 秋〉</button>
+            <button class="nav-btn" onclick="switchTab('tang')">湯顯祖〈牡丹亭 遊園〉</button>
+        </nav>
+    </div>
+
+    <main>
+        <section id="hongmen" class="tab-content active">
+            <div class="card">
+                <h2 class="card-title">壹、課文背景與核心 <span class="tag">史記</span></h2>
+                <p><strong>出處：</strong>《史記・項羽本紀》。</p>
+                <p><strong>核心：</strong>楚漢相爭的關鍵轉折。透過宴會中的「座次」、「言語」、「神態」展現雙方陣營的政治角力。</p>
+                <div class="quote-box">
+                    先行約定：<strong>先入定關中者王之</strong>，誰先佔據秦國首都的人可以稱王。
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">貳、詳細字詞與考點解析</h2>
+                
+                <details open>
+                    <summary>第一段：宴會前奏 (曹無傷告密)</summary>
+                    <div class="content">
+                        <ul>
+                            <li><strong>坑：</strong>坑殺，將人活埋（如：焚書坑儒）</li>
+                            <li><strong>「軍」霸上：</strong>轉品，「軍隊」n.轉為「駐軍」v.。</li>
+                            <li><strong>「王」關中：</strong>音ㄨㄤˋ，轉品，「王位」n.轉為「稱王」v.。</li>
+                            <li><strong>旦日：</strong>明日。</li>
+                            <li><strong>饗：</strong>音ㄒㄧㄤˇ，以酒食款待（犒勞）。</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>第二段：項伯夜訪與劉邦應對</summary>
+                    <div class="content">
+                        <ul>
+                            <li><strong>素：</strong>向來。</li>
+                            <li><strong>語：</strong>音ㄩˋ，告訴。</li>
+                            <li><strong>鯫生：</strong>淺薄無知的人，指給劉邦建議的人。</li>
+                            <li><strong>內：</strong>音ㄋㄚˋ，納入。</li>
+                            <li><strong>當：</strong>音ㄉㄤˇ，阻擋、抵抗。</li>
+                            <li><strong>要：</strong>音ㄧㄠ，邀請。</li>
+                            <li><strong>婚姻：</strong>約為親家。劉邦拉攏項伯的手段。</li>
+                            <li><strong>秋毫不敢有所近：</strong>形容秋天鳥獸新生的細毛，比喻<strong>極細微的事物</strong>。表示劉邦對財物絲毫不取。</li>
+                            <li><strong>籍吏民：</strong>登記戶口，「籍」作動詞用。</li>
+                            <li><strong>非常：</strong>突如其來的變故。</li>
+                            <li><strong>劉邦特性：</strong>前倨後恭。對張良說「為之奈何」表現無助，並迅速拉攏項伯，展現<strong>能屈能伸、圓滑權謀</strong>。</li>
+                        </ul>
+                    </div>
+                </details>
+                
+                <details>
+                    <summary>第三段：宴會中的危機 (重要！)</summary>
+                    <div class="content">
+                        <ul>
+                            <li><strong>數目項王：</strong>屢次用眼神示意。「數」，音ㄕㄨㄛˋ，屢次。</li>
+                            <li><strong>玦：</strong>音ㄐㄩㄝˊ，玉器。范增舉玉玦示意項羽「決斷」、「訣別」（下令殺劉邦）。</li>
+                            <li><strong>壽：</strong>敬酒。</li>
+                            <li><strong>項莊舞劍：</strong>范增見項羽不理，召項莊舞劍刺殺（項莊舞劍 意在沛公）。</li>
+                            <li><strong>翼蔽：</strong>像鳥張開翅膀一樣遮護。項伯起身舞劍保護劉邦。</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>第四段：樊噲闖帳 (高潮)</summary>
+                    <div class="content">
+                        <ul>
+                            <li><strong>目眥盡裂：</strong>眼眶都裂開了，形容憤怒到極點。「眥」，音ㄗˋ。</li>
+                            <li><strong>按劍而跽：</strong>長跪挺腰，手按劍柄。這是項羽的<strong>警戒</strong>動作。</li>
+                            <li><strong>彘肩：</strong>豬腳上部。「彘」，音ㄓˋ，豬。樊噲生吃豬肉，展現<strong>豪邁勇猛</strong>。</li>
+                            <li><strong>不勝：</strong>不盡（如：不勝枚舉）。</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>第五段：沛公脫逃</summary>
+                    <div class="content">
+                        <ul>
+                            <li><strong>人方為刀俎，我為魚肉：</strong>別人像刀和砧板，我們像魚肉。比喻<strong>任人宰割</strong>的危險處境。</li>
+                            <li><strong>大行不顧細謹：</strong>做大事不必拘泥小節（針對未辭而別的解釋）。</li>
+                            <li><strong>留謝：</strong>道歉。</li>
+                            <li><strong>大行不顧細謹：</strong>做大事不必拘泥小節（針對未辭而別的解釋）。</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details>
+                    <summary>第六段：鴻門宴失敗</summary>
+                    <div class="content">
+                        <ul>
+                            <li><strong>不勝桮杓：= 不勝酒力，「桮杓」音ㄅㄟˉㄕㄠˊ，借代酒力，同「杯杓」</li>
+                        </ul>
+                    </div>
+                </details>
+
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">參、人物性格比較表</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>人物</th>
+                                <th>性格特質</th>
+                                <th>具體行為 (筆記證據)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>項羽</strong></td>
+                                <td>重義氣、婦人之仁、剛愎自用、缺乏決斷</td>
+                                <td>見樊噲稱其壯士(英雄惜英雄)、受玉璧置之坐上(不以為意)、輕信曹無傷。</td>
+                            </tr>
+                            <tr>
+                                <td><strong>劉邦</strong></td>
+                                <td>推卸責任、能屈能伸、機警圓滑、善用人才、果斷決絕</td>
+                                <td>鯫生說我、先據關中卻還軍霸上、對項伯稱兄道弟、藉尿遁果斷脫逃、立誅殺曹無傷（殺雞儆猴）。</td>
+                            </tr>
+                            <tr>
+                                <td><strong>范增</strong></td>
+                                <td>深謀遠慮、觀察敏銳、性格躁進</td>
+                                <td>看出劉邦有「天子氣」、多次舉玦示意、怒撞玉斗罵「豎子」。</td>
+                            </tr>
+                            <tr>
+                                <td><strong>樊噲</strong></td>
+                                <td>有勇有謀、忠心護主、粗中有細</td>
+                                <td>帶劍擁盾入軍門、義責項羽（秦王虎狼之心）、勸劉邦果斷撤退。</td>
+                            </tr>
+                            <tr>
+                                <td><strong>張良</strong></td>
+                                <td>冷靜應對、深謀遠慮、忠心護主</td>
+                                <td>替劉邦策劃計謀、代替劉邦留下來委婉道歉</td>
+                            </tr>
+                            <tr>
+                                <td><strong>項伯</strong></td>
+                                <td>重約訂、義氣填膺</td>
+                                <td>夜馳之沛公軍、以身翼蔽</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title">肆、室內座次解析</h2>
+                <p>依照古代禮制，「東向」為最尊。劉邦被安排在北向（臣位），顯示項羽當時的絕對優勢。</p>
+                <div class="seating-chart">
+                    <div class="seat south">范增 (南向)<br><small>亞父 / 長輩位 / 次尊</small></div>
+                    <div class="seat east">項王、項伯 (東向)<br><small>主位 / 最尊</small></div>
+                    <div class="seat west">張良 (西向)<br><small>隨從位 / 最卑</small></div>
+                    <div class="seat north">沛公 (北向)<br><small>臣位 / 示弱</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="zhang" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">壹、張可久〈折桂令・九日〉 <span class="tag">散曲・清麗派</span></h2>
+                
+                <h3>1. 題解與背景</h3>
+                <ul>
+                    <li><strong>季節：</strong>重陽節（農曆九月九日）。</li>
+                    <li><strong>主旨：</strong>登高賞景，抒發<strong>懷才不遇、仕途坎坷、年華易逝</strong>的感嘆。</li>
+                    <li><strong>風格：</strong>清麗典雅，多用對仗（鼎足對），詞藻華美。</li>
+                </ul>
+
+                <h3>2. 重點詩句解析</h3>
+                <div class="quote-box">
+                    「對青山強整烏紗。歸雁橫秋，倦客思家。」
+                </div>
+                <ul>
+                    <li><strong>強整烏紗：</strong>運用<strong>「孟嘉落帽」</strong>典故。孟嘉落帽傳為美談，作者卻要「強整」，顯示心情沉重，勉強振作，實則無奈。</li>
+                    <li><strong>倦客：</strong>作者自指，長期漂泊在外的遊子。</li>
+                </ul>
+                <div class="quote-box">
+                    「翠袖殷勤，金杯錯落，玉手琵琶。」
+                </div>
+                <ul>
+                    <li><strong>意象：</strong>透過熱鬧的宴飲場面（美女、美酒、音樂），以<strong>「樂景襯哀情」</strong>，反襯內心的孤寂。</li>
+                    <li><strong>鼎足對：</strong>此三句結構相似，形成「鼎足對」。</li>
+                </ul>
+
+                <div class="quote-box">
+                    「人老去西風白髮。蝶愁來明日黃花。」
+                </div>
+                <ul>
+                    <li><strong>明日黃花：</strong>比喻<strong>過時的事物</strong>。重陽過後菊花即將凋謝，暗示自己就像過時的黃花，年華老去而難以返回。</li>
+                    <li><strong>西風白髮：</strong>秋風吹白了頭髮，感嘆歲月催人老。</li>
+                    <li><strong>回首天涯，一抹斜陽，數點寒鴉：</strong>自己的生命正如斜陽日薄西山，以淒冷之景顯情。</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="ma" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">貳、馬致遠〈大德歌・秋〉 <span class="tag">散曲・豪放派</span></h2>
+                <p><em>（此篇為補充重點，針對筆記中漏掉的詳細解析）</em></p>
+
+                <h3>1. 全文與翻譯</h3>
+                <div class="quote-box" style="font-size: 1.1em; color: var(--text);">
+                    「風飄飄，雨瀟瀟，便做陳摶也睡不著。懊惱傷懷抱。撲簌簌淚點拋。秋蟬兒噪罷寒蛩兒叫，淅零零細雨打芭蕉。」
+                </div>
+                
+                <h3>2. 關鍵賞析</h3>
+                <details open>
+                    <summary>聽覺摹寫：風雨聲</summary>
+                    <div class="content">
+                        <p><strong>「風飄飄，雨瀟瀟」</strong>：開頭直接用疊字形容風雨聲，營造出淒清、擾人的秋夜氛圍。這不只是寫景，更是寫各種擾亂心緒的聲音。</p>
+                    </div>
+                </details>
+
+                <details open>
+                    <summary>用典：陳摶 (睡仙)</summary>
+                    <div class="content">
+                        <p><strong>「便做陳摶也睡不著」</strong>：陳摶（ㄊㄨㄢˊ）是五代宋初的道士，號希夷先生，傳說能一睡百日。作者誇張地說「就算是睡仙陳摶來了，在這種愁苦心境下也睡不著」，極言<strong>失眠之苦</strong>與<strong>愁緒之深</strong>。</p>
+                    </div>
+                </details>
+
+                <details open>
+                    <summary>意象：寒蛩 (蟋蟀)</summary>
+                    <div class="content">
+                        <p><strong>「秋蟬兒噪罷寒蛩兒叫」</strong>：<br>
+                        1. <strong>寒蛩：</strong>即蟋蟀（促織），叫聲淒切。<br>
+                        2. <strong>時間推移：</strong>從白天（蟬噪）到夜晚（蟋蟀叫），暗示愁苦延續整日，無止盡。<br>
+                        3. <strong>以動襯靜：</strong>蟲聲反而突顯了夜的死寂與孤單。</p>
+                    </div>
+                </details>
+
+                <details open>
+                    <summary>結尾：雨打芭蕉</summary>
+                    <div class="content">
+                        <p><strong>「淅零零細雨打芭蕉」</strong>：結尾以景結情。雨打在芭蕉葉上的聲音（點滴到天明），是古典文學中典型的<strong>「愁苦」、「孤獨」</strong>意象（如溫庭筠：梧桐樹，三更雨）。</p>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section id="tang" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">參、湯顯祖《牡丹亭・遊園》 <span class="tag">傳奇</span></h2>
+                
+                <h3>1. 核心主旨</h3>
+                <p>描寫南安太守之女<strong>杜麗娘</strong>，受春天感召，不顧禮教束縛，私自入後花園賞春。見春色雖美卻無人欣賞，感嘆自己青春虛度，渴望自由與愛情。</p>
+                
+                <h3>2. 曲牌賞析</h3>
+                
+                <div class="card" style="background-color: #fffcfc; border:1px solid #eee; border-top: none; box-shadow:none;">
+                    <h4>【繞池遊】今年與去年春景對比</h4>
+                    <p><em>「恁今春關情似去年。」</em></p>
+                    <ul>
+                        <li><strong>同樣的春光，那麼人呢？</strong>依舊在庭院深鎖，依然孤寂（人立小庭深院）。</li>
+                    </ul>
+                </div>
+
+                <div class="card" style="background-color: #fffcfc; border:1px solid #eee; border-top: none; box-shadow:none;">
+                    <h4>【步步嬌】遊園前的裝扮</h4>
+                    <p><em>「裊晴絲吹來閒庭院，搖漾春如線。」</em></p>
+                    <ul>
+                        <li><strong>裊晴絲：</strong>晴空中飄蕩的游絲（蟲絲）。諧音<strong>「情思」</strong>。</li>
+                        <li><strong>解析：</strong>寫景兼寫情。春光如線般搖漾，牽動了少女內心潛藏的情思。</li>
+                    </ul>
+                </div>
+
+                <div class="card" style="background-color: #fffcfc; border:1px solid #eee; border-top: none; box-shadow:none;">
+                    <h4>【醉扶歸】由喜轉悲的開始</h4>
+                    <p><em>「可知我一生兒愛好是天然，恰三春好處無人見。」</em></p>
+                    <ul>
+                        <li><strong>愛好美麗有人看顧嗎？</strong><strong>沒有！</strong>。</li>
+                        <li><strong>春景那麼美好，有人欣賞嗎？</strong>沒有！</li>
+                        <li><strong>所以：</strong>指自己再打扮得如此美麗，也如春景無人欣賞。</li>
+                    </ul>
+                </div>
+
+                <div class="card" style="background-color: #fffcfc; border:1px solid #eee; border-top: none; box-shadow:none;">
+                    <h4>【皂羅袍】全劇最知名唱段 (必考！)</h4>
+                    <div class="quote-box">
+                        「原來奼紫嫣紅開遍，似這般都付與斷井頹垣。良辰美景奈何天，賞心樂事誰家院！」
+                    </div>
+                    <ul>
+                        <li><strong>對比修辭：</strong>「奼紫嫣紅」（盛開的花）vs. 「斷井頹垣」（荒廢的園）。</li>
+                        <li><strong>意涵：</strong>
+                            <ol>
+                                <li><strong>自然界：</strong>美好的春光在荒廢的園子裡白白流逝。</li>
+                                <li><strong>人物心境：</strong>比喻自己如花的容貌與青春，被深鎖在封建禮教的家庭中，無人賞識，只能虛度。</li>
+                            </ol>
+                        </li>
+                        <li><strong>奈何天：</strong>對命運無可奈何的感嘆。</li>
+                    </ul>
+                    <div class="highlight">「錦屏人忒看的這韶光賤」：</div>錦屏人指閨中女子。意指被關在閨中的女子（或父母）把這美好的春光看得太輕賤了（辜負了青春）（哀怨意味）。
+                </div>
+
+                <div class="card" style="background-color: #fffcfc; border:1px solid #eee; border-top: none; box-shadow:none;">
+                    <h4>【好姐姐】春香的「不諳情事」與杜麗娘哀愁的對比</h4>
+                    <p>春香看見「成對兒鶯燕」感到熱鬧開心；杜麗娘卻感嘆「牡丹雖好，他春歸怎占的先」。</p>
+                    <ul>
+                        <li><strong>牡丹隱喻：</strong>牡丹雖是花王，但開在春末。杜麗娘自比牡丹，感嘆自己青春被耽誤，無法在最美好的時光遇到意中人。</li>
+                        <li><strong>以景襯情：</strong>鳥語花香的反襯出杜麗娘的孤單。</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <strong>翰林版第五冊</strong>
+        丹鳳高中黃湘宜製
+    </footer>
+
+    <script>
+        function switchTab(tabId) {
+            // 隱藏所有內容
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // 移除按鈕啟用狀態
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // 顯示目標內容
+            document.getElementById(tabId).classList.add('active');
+            
+            // 啟用對應按鈕
+            const activeBtn = Array.from(buttons).find(btn => btn.getAttribute('onclick').includes(tabId));
+            if (activeBtn) activeBtn.classList.add('active');
+
+            // 自動捲動到內容頂部 (手機版體驗優化)
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
